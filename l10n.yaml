@@ -1,0 +1,4 @@
+arb-dir: lib/l10n                 # 所有 arb 的家
+template-arb-file: app_en.arb     # 模板文件
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations

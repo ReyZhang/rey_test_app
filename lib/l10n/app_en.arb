@@ -1,0 +1,24 @@
+{
+  "@@locale": "en",
+  "appName": "My App",
+  "welcomeTitle": "New Place, New Home!",
+  "welcomeContent":"Are you ready to uproot and start over in a new area? Placoo will help you on your journey!",
+  "login":"Log in",
+  "signUp":"Sign up",
+  "loginTitle": "Welcome Back",
+  "loginContent": "Log In to your Placoo account to explore your dream place to live across the whole world!",
+  "loginUsername": "Username",
+  "loginPassword":"Password",
+  "loginForgetPwd":"Forgot password?",
+  "signInApple":"Sign in with Apple",
+  "signInGoogle": "Sign in with Google",
+  "homeSearch": "Search address, city, location",
+  "homeTrip": "Find your next trip",
+  "homeLivingStyle": "Explore by living style",
+  "homeOtherExperience": "Want to discover other experiences",
+  "homeSeeAll": "See all",
+  "homeRent": "rented props",
+  "chatSearch": "Search messages"
+
+
+}
