@@ -109,26 +109,6 @@ flutter pub get
 - `lib/pages/` — app pages (splash, login, main, etc.).
 - `lib/models/` — JSON-serializable data models.
 
-## HTTP & caching behavior (important)
-
-This project uses a small in-memory caching mechanism in
-`DioInstance`:
-
-- When a GET request is made, if a cached entry exists for the full request
-	URL, the client adds `If-None-Match` (ETag) and/or `If-Modified-Since`
-	headers.
-- If the server returns `304 Not Modified`, the cache interceptor returns
-	the previously cached response body (and maps 304 → 200 for callers).
-- When the server returns `200 OK` for a GET, the interceptor saves the
-	response body and stores `ETag` / `Last-Modified` headers (if present)
-	for future conditional requests.
-
-Notes:
-
-- Cache is currently in-memory only (cleared when the app restarts). If you
-	need persistent caching, consider using `hive` or local files.
-- The caching logic is implemented to minimize bandwidth for unchanged
-	S3-hosted JSON files (this app loads JSON like `living-style.json`).
 
 ## Developer notes
 
@@ -136,49 +116,11 @@ Notes:
 	Run:
 
 ```bash
-flutter pub run build_runner build --delete-conflicting-outputs
+dart pub run build_runner build 
 ```
 
 - Linting: the project uses `flutter_lints`. Run `flutter analyze`.
 - When adding custom `Options` to `DioInstance.get()` calls, avoid
 	overriding `method` in `Options` (that would change the HTTP verb).
 
-## Troubleshooting
 
-- Network issues: the app checks connectivity with `connectivity_plus` and
-	stores a boolean in `GLOBAL.NETWORK`. Ensure the device/simulator has
-	network access.
-- 304 responses: if you see `304 Not Modified` in logs, that is normal —
-	the cache interceptor will return cached data. If you do not have cache
-	yet, a 304 without a cached entry indicates the server expected a
-	conditional request but the client had an out-of-sync header — try
-	clearing the app data or disabling the cache logic temporarily.
-- S3 / CORS: the app loads static JSON from an S3 bucket. If you get
-	`403`/`404`, verify the S3 object path and permissions.
-- JSON parsing errors: models expect certain field names (e.g.
-	`name`, `image`, `rented_props_count`). If the JSON shape changes,
-	update the model and re-run `build_runner`.
-
-## Contributing & next steps
-
-- Add a `LICENSE` file if you plan to publish the project.
-- Add a GitHub Actions workflow to run `flutter analyze` and `flutter test` on
-	PRs — I can scaffold a minimal CI file if you want.
-- Consider adding persistent caching with `hive` or a small LRU cache if
-	the JSON payloads are large.
-
-## Contact
-
-If you need help, open an issue with logs and a short description of the
-problem. For HTTP issues include the request URL, response status code and
-any relevant headers (ETag/Last-Modified) to speed up diagnosis.
-
----
-
-If you'd like, I can:
-
-- Add a minimal GitHub Actions CI workflow (analyze + test)
-- Add badges to this README (analyze/test)
-- Add a `CONTRIBUTING.md` and `LICENSE` (MIT / Apache-2.0 template)
-
-Tell me which of these follow-ups you want and I'll add them.
